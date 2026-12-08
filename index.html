@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>亞洲遊戲日報</title>
+<meta name="description" content="台灣、香港、中國、韓國、日本、越南、泰國、新加坡、馬來西亞九大市場遊戲產業新聞，每日更新。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a printed morning broadsheet for the game industry: calm, dense, authoritative
+   IDEA the front page of a daily newspaper: ears beside the nameplate, folio line, double rules, ruled columns, listings box
+   PICTURE the market panel (three figures over a nine-square board) boxed beside the lead story
+   COLOUR newsprint #f4f0e6 with faint grain, ink #161412, press red #b3120d, warm grey rules; night: #191815 paper, #ece6d8 ink
+   TYPE Noto Serif TC 900 nameplate and headlines, Playfair Display for figures and English, Noto Sans TC for labels
+   LAYOUT fixed masthead that condenses on scroll; laptop: lead 2/3 + panel 1/3, markets in ruled columns; phone: one column */
+:root{color-scheme:light dark;--paper:light-dark(#f4f0e6,#191815);--ink:light-dark(#161412,#ece6d8);--mute:light-dark(#5e5850,#a8a092);--rule:light-dark(#c9c1af,#3a3730);--soft:light-dark(#e9e3d3,#23221e);--red:light-dark(#b3120d,#ff5a4a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Serif TC",Georgia,serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+.flag{display:inline-block;vertical-align:middle;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
+.dbl{border:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--ink);height:6px;margin:0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+
+<style>
+.mast{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--ink);box-shadow:0 1px 0 var(--rule),0 6px 16px -12px rgba(0,0,0,.25)}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:12px;padding:clamp(14px,2.2vw,24px) 0 clamp(8px,1.4vw,14px);border-bottom:3px double var(--ink);transition:padding .3s}
+.plate>a{grid-column:1/-1;grid-row:1;justify-self:center;text-decoration:none}
+.plate h1{margin:0;font-weight:900;font-size:clamp(46px,7.2vw,104px);line-height:1;letter-spacing:.06em;transition:font-size .3s}
+.plate .en{grid-column:2;grid-row:2;text-align:center;font:italic 500 clamp(14px,1.7vw,19px)/1.4 "Playfair Display",Georgia,serif;color:var(--mute);margin-top:8px;max-height:2em;overflow:hidden;transition:max-height .3s,margin .3s,opacity .3s}
+.mast.on .plate{padding:7px 0 6px}
+.mast.on .plate h1{font-size:26px}
+.mast.on .plate .en{max-height:0;margin:0;opacity:0}
+.navrow{padding:0}
+.ticker{display:flex;align-items:stretch;height:46px;overflow:hidden}
+.ticker .lab{flex:none;display:flex;flex-direction:column;justify-content:center;padding:0 14px;background:var(--red);color:#fff;font:700 14px/1.25 "Noto Sans TC",sans-serif;position:relative;z-index:1;box-shadow:6px 0 10px -6px rgba(0,0,0,.35)}
+.ticker .lab small{font:500 11px/1.25 "Noto Sans TC",sans-serif;opacity:.9}
+.tape{display:flex;flex:none;width:max-content;animation:tape 45s linear infinite}
+.ticker:hover .tape{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape a{flex:none;display:flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;text-decoration:none;border-right:1px solid var(--rule);font:500 15px "Noto Sans TC",sans-serif}
+.tape a:hover{background:var(--soft)}
+.tape .no{font:900 20px/1 "Playfair Display",Georgia,serif;color:var(--red)}
+.tape .no small{font-size:12px;margin-right:1px}
+.tape .v{font:500 13px "Noto Sans TC",sans-serif;color:var(--mute)}
+@media(max-width:600px){.ticker{height:42px}.ticker .lab{padding:0 10px;font-size:13px}.ticker .lab small{display:none}.tape a{padding:0 14px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.ticker{overflow-x:auto}.tape{animation:none}}
+.nav{grid-column:3;grid-row:2;justify-self:end;display:flex;align-items:center;gap:4px;margin-top:8px}
+.mast.on .plate>a{grid-column:2}
+.mast.on .nav{grid-row:1;margin-top:0}
+.mast.on .nav button,.mast.on .nav select{height:30px}
+.mast.on .nav button{width:30px}
+
+.nav button,.nav select{height:36px;border:1px solid var(--rule);background:var(--paper);padding:0 10px;cursor:pointer;font:14px "Noto Sans TC",sans-serif}
+.nav button:hover,.nav select:hover{border-color:var(--ink)}
+.nav button{width:36px;padding:0;font:700 20px/1 "Noto Sans TC",sans-serif}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav :focus-visible,.tape a:focus-visible,.plate a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+
+@media(max-width:600px){.plate{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}.plate>a{grid-column:1/-1;justify-self:start}.plate h1{font-size:min(36px,9.4vw);letter-spacing:.02em;white-space:nowrap}.plate .en{grid-column:1;text-align:left;font-size:13px;margin-top:0;align-self:center}.nav{grid-column:2;grid-row:2;margin-top:0}.nav button{width:30px;height:32px;font-size:18px}.nav select{height:32px;padding:0 4px;font-size:13px}.mast.on .plate>a{grid-column:1}.mast.on .nav{grid-row:1}.mast.on .plate h1{font-size:min(22px,5.6vw)}.mast.on .nav button{width:28px}}
+@media(max-width:400px){.plate .en{display:none}}
+</style>
+<header class="mast" id="mast">
+  <div class="wrap">
+    <div class="plate"><a href="#top"><h1>亞洲遊戲日報</h1></a><div class="en">The Asia Gaming Daily</div><div class="nav"><button id="prev" aria-label="前一天" title="前一天">−</button><select id="pick" aria-label="選擇日期"></select><button id="next" aria-label="後一天" title="後一天">+</button></div></div>
+    <div class="navrow">
+      <div class="ticker" aria-label="全球手遊營收排名"><span class="lab" id="rkcap"></span><div class="tape" id="tape"></div></div>
+    </div>
+  </div>
+</header>
+<div id="spacer" aria-hidden="true"></div>
+
+
+<style>
+.front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);padding-top:22px;padding-bottom:26px}
+.lead{padding-right:clamp(18px,2.6vw,32px);border-right:1px solid var(--ink);animation:rise .6s ease-out both}
+.kick{font:700 14px/1.4 "Noto Sans TC",sans-serif;color:var(--red)}
+.lead h2{font-weight:900;font-size:clamp(28px,3.3vw,42px);line-height:1.3;margin:6px 0 12px;text-wrap:balance}
+.deck{font-size:clamp(17px,1.6vw,19px);line-height:1.65;margin:0 0 16px;font-style:italic;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:14px}
+.tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tops a{display:block;padding:2px 14px 4px 0;text-decoration:none}
+.tops a+a{padding-left:14px;border-left:1px solid var(--rule)}
+.tops .m{display:flex;align-items:center;gap:6px;font:700 13px/1.3 "Noto Sans TC",sans-serif;color:var(--mute)}
+.tops b{display:block;font-weight:700;font-size:17px;line-height:1.5;margin-top:6px}
+.tops a:hover b{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+.side{padding-left:clamp(18px,2.6vw,32px)}
+.box{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 14px 14px;margin:4px}
+.box h3{margin:0 0 12px;font:900 19px/1.2 "Noto Serif TC",serif;text-align:center;border-bottom:3px double var(--ink);padding-bottom:8px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
+.tally div+div{border-left:1px solid var(--rule)}
+.tally b{display:block;font:900 34px/1.05 "Playfair Display",Georgia,serif}
+.tally span{font:12px "Noto Sans TC",sans-serif;color:var(--mute)}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--paper);padding:10px 9px;text-decoration:none;animation:rise .5s ease-out both;transition:background .2s}
+.tile:hover{background:var(--soft)}
+.tile:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.tile .nm{font:700 14px/1.2 "Noto Sans TC",sans-serif}
+.tile .n{font:900 30px/1 "Playfair Display",Georgia,serif;color:var(--red)}
+.tile.zero .n{color:var(--mute)}
+@media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}.lead{padding-right:0;border-right:0;padding-bottom:22px}.side{padding-left:0}}
+@media(max-width:600px){.tops{grid-template-columns:minmax(0,1fr)}.tops a{padding:10px 0}.tops a+a{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
+</style>
+<section class="wrap front" aria-label="頭版">
+  <div class="lead">
+    <div class="kick">今日焦點</div>
+    <h2 id="focus"></h2>
+    <p class="deck" id="note"></p>
+    <div class="tops" id="tops"></div>
+  </div>
+  <aside class="side">
+    <div class="box"><h3>市場一覽</h3><div class="tally" id="tally"></div><nav class="board" id="board" aria-label="各市場新聞數"></nav></div>
+  </aside>
+</section>
+<div class="wrap"><hr class="dbl"></div>
+
+<style>
+.markets{padding-top:4px;padding-bottom:16px}
+.mkt{padding:22px 0 18px;border-bottom:1px solid var(--ink)}
+.mh{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
+.mh .lbl{background:var(--ink);color:var(--paper);font-weight:900;font-size:clamp(19px,2.2vw,23px);line-height:1;padding:7px 12px 8px}
+.mh .en{font:italic 500 17px "Playfair Display",Georgia,serif;color:var(--mute)}
+.mh .c{margin-left:auto;font:13px "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
+.tag{font:700 13px/1.4 "Noto Sans TC",sans-serif;color:var(--red)}
+.vng{display:inline-block;font:700 11px/1 "Noto Sans TC",sans-serif;color:var(--paper);background:var(--red);padding:4px 6px;margin-left:6px;vertical-align:1px}
+.story h4{margin:4px 0 8px;font-weight:900;font-size:20px;line-height:1.45;text-wrap:pretty}
+.story h4 a{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .3s}
+.story h4 a:hover{color:var(--red);background-size:100% 1px}
+.story p{margin:0 0 8px;text-align:justify}
+.src{font:13px "Noto Sans TC",sans-serif;color:var(--mute)}
+.src a{text-underline-offset:3px}
+.src a:hover{color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols .story{padding:0 18px 6px;border-left:1px solid var(--rule)}
+.cols .story:first-child{padding-left:0;border-left:0}
+.cols .story:first-child p::first-letter{float:left;font:900 2.9em/.95 "Noto Serif TC",serif;margin:4px 8px 0 0;color:var(--red)}
+.rows .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 28px;padding:4px 0 12px}
+.rows .story+.story{border-top:1px solid var(--rule);padding-top:14px}
+.rows .story .t{padding-right:28px;border-right:1px solid var(--rule)}
+.rows .story h4{font-size:22px}
+.rows .story p{max-width:44em}
+.empty{margin:0;color:var(--mute);font-style:italic}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .story:nth-child(3){padding-left:0;border-left:0;grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px;margin-top:8px}.rows .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:600px){.cols,.rows .story{grid-template-columns:minmax(0,1fr)}.cols .story{padding:0;border-left:0}.cols .story+.story{border-top:1px solid var(--rule);padding-top:12px;margin-top:10px}.rows .story .t{padding-right:0;border-right:0}.mh .en{display:none}}
+</style>
+<main class="wrap markets" id="markets"></main>
+
+<style>
+.cal{padding-top:8px;padding-bottom:30px}
+.cal .box{margin:4px}
+.cal h3 small{display:block;font:500 12px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:4px}
+.cal table{width:100%;border-collapse:collapse;font-size:15px}
+.cal th{font:700 12px "Noto Sans TC",sans-serif;color:var(--mute);text-align:left;padding:4px 8px 6px;border-bottom:1px solid var(--ink)}
+.cal td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.cal tr:last-child td{border-bottom:0}
+.cal td.d{font:700 16px "Playfair Display","Noto Serif TC",serif;white-space:nowrap;width:8.5em}
+.cal td.m{white-space:nowrap;width:8em}
+.cal td.cd{white-space:nowrap;width:6.5em;text-align:right;font:700 14px "Noto Sans TC",sans-serif;color:var(--mute)}
+.cal th.cd{text-align:right}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 13px "Noto Sans TC",sans-serif}
+.cal tr.soon td.cd{color:var(--red)}
+footer{border-top:3px double var(--ink)}
+footer .wrap{padding-top:14px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:13px "Noto Sans TC",sans-serif;color:var(--mute)}
+.totop{position:fixed;right:max(16px,2vw);bottom:24px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;text-decoration:none;font:700 11px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,color .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{background:var(--ink);color:var(--paper)}
+.totop svg{display:block;margin:0 auto 2px}
+@media(max-width:600px){.cal thead{display:none}.cal tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px solid var(--rule)}.cal td{border:0;padding:2px 4px;width:auto}.cal td.t{grid-column:1/-1}}
+</style>
+<section class="wrap cal" aria-label="近期行事曆"><div class="box"><h3>近期行事曆<small>倒數天數以本期日期起算</small></h3><table><thead><tr><th>日期</th><th>市場</th><th>事件</th><th class="cd">倒數</th></tr></thead><tbody id="cal"></tbody></table></div></section>
+<footer><div class="wrap"><span>由 Claude 每日自動整理，事實以各則原文為準。</span><span id="count"></span></div></footer>
+<a class="totop" id="totop" href="#top" aria-label="回到頂端"><span><svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 9l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>TOP</span></a>
+
+<script type="application/json" id="data">
+{"markets":[["tw", "台灣", "Taiwan"], ["hk", "香港", "Hong Kong"], ["cn", "中國", "China"], ["kr", "韓國", "Korea"], ["jp", "日本", "Japan"], ["vn", "越南", "Vietnam"], ["th", "泰國", "Thailand"], ["sg", "新加坡", "Singapore"], ["my", "馬來西亞", "Malaysia"]],
+"editions":[
+{"date": "2026-12-08", "focus": "VNGGames 週末辦 PlayLeague、年底關閉 Bomber VNG；新加坡 CS2 Major 八強出爐", "note": "The Game Awards 2026 於台北時間 12/11（四）08:30 揭曉，本週各區新作與電競消息集中。", "items": [{"m": "tw", "tag": "市場", "title": "Google Play 台灣 2026 年度最佳遊戲：《明日方舟：終末地》奪冠", "body": "台灣團隊元位果凍的《幻牌交鋒》拿下年度最佳台灣製作遊戲；《RO 仙境傳說：世界之旅》獲最佳多人對戰。", "src": "4Gamers", "url": "https://www.4gamers.com.tw/news/detail/83378/taiwan-google-play-best-games-2026-winners"}, {"m": "tw", "tag": "展會", "title": "第五屆 G-EIGHT 獨立遊戲展規模創新高", "body": "12/4–12/6 於台北花博，9 國 172 組參展、逾 260 款作品；預售票年增 30%，首度設 B2B 商務媒合區。", "src": "T 客邦", "url": "https://www.techbang.com/posts/135402-2026-g-eight-indie-game-show-devolver-komodo"}, {"m": "tw", "tag": "新作", "title": "《進擊的巨人 3》12/10 發售，KOEI TECMO 已辦完成發表會", "body": "登陸 PC、Switch 2、PS5、Xbox Series X|S。", "src": "巴哈姆特 GNN", "url": "https://gnn.gamer.com.tw/"}, {"m": "cn", "tag": "政策", "title": "11 月版號 205 款國產過審，進口再添 7 款", "body": "網易《霧海之下》、B 站《三國：火鳳燎原》在列，進口含《紀念碑谷 3》；2026 年累計已達 1,978 個，全年可望破 2,000。", "src": "17173", "url": "https://news.17173.com/content/12072026/110156129.shtml"}, {"m": "cn", "tag": "新作", "title": "米哈游生活模擬新作《星布谷地》12/4 公測", "body": "米哈游首款類動森種田養成遊戲；12 月中國預計有 27 款新遊上線，含樂元素《白銀之城》、騰訊《異人之下》。", "src": "GameLook", "url": "http://www.gamelook.com.cn/2026/12/607724/"}, {"m": "kr", "tag": "展會", "title": "次文化盛會 AGF 2026 於 KINTEX 舉行，首度推出官方周邊", "body": "AGF 2025 觀眾首度突破 10 萬人；今年官方周邊在限量交易平台 KREAM 獨家販售。", "src": "KOCCA", "url": "https://kocca.kr/global/2026_9+10/sub02_02.html"}, {"m": "jp", "tag": "產業", "title": "Makuake 與台灣群眾募資平台 ZECZEC 結盟", "body": "協助日本企業進入台灣市場，雙方互相導流。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "產業", "title": "GREE HD 更換企業識別，新理念「作り続ける。」", "body": "把「持續創作」的創業原點明文化。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "活動", "title": "「大カプコン展」滋賀巡迴展 12/8 開幕", "body": "佐川美術館展至 2027/2/28。", "src": "gamebiz", "url": "https://gamebiz.jp/"}, {"m": "vn", "tag": "活動", "vng": true, "title": "VNGGames 12/12–13 於胡志明市辦 PlayLeague", "body": "集合英雄聯盟、激鬥峽谷、聯盟戰棋三款玩家，官方稱為今年最大的線下活動，13 日晚間有演唱會。", "src": "Kenh14", "url": "https://kenh14.vn/vnggames-dua-vu-tru-lien-minh-ha-canh-tphcm-dai-nhac-hoi-playleague-bung-no-cuoi-nam-2026-215261207171752816.chn"}, {"m": "vn", "tag": "營運", "vng": true, "title": "Bomber VNG 將於 12/31 停服", "body": "上線約 2 年；遊戲內活動已於 11/30 停止。", "src": "GameK", "url": "https://gamek.vn/thang-12-nay-mot-tua-game-cua-vng-chinh-thuc-dong-cua-178261208130034788.chn"}, {"m": "vn", "tag": "營運", "vng": true, "title": "VNGGames 澄清 Crossfire: Legends 越南版與東南亞版各自獨立", "body": "兩版本由不同發行商營運，越南版持續由 VNGGames 經營，東南亞版公告與越南版無關。", "src": "CafeF", "url": "https://cafef.vn/vnggames-len-tam-thu-tran-an-game-thu-viet-nam-nhung-doc-xong-anh-em-lai-ban-khoan-188261206222138568.chn"}, {"m": "sg", "tag": "電競", "title": "PGL CS2 Major Singapore 八強底定", "body": "總獎金 125 萬美元；FUT、FURIA、G2、Vitality、The One、NiP、NAVI、Spirit 晉級本週單淘汰賽。", "src": "GosuGamers", "url": "https://gosugamers.net/counterstrike/news/79569-team-vitality-the-one-and-g2-esports-qualify-for-the-cs2-singapore-major-playoffs"}, {"m": "my", "tag": "電競", "title": "大馬政府全額資助國家隊出征 IESF WEC26", "body": "12/15–20 於印尼萬丹舉行，項目為 PUBG Mobile、MLBB（衛冕）、eFootball。", "src": "The Esports Radar", "url": "https://esportsradar.gg/malaysias-esports-team-gets-full-government-funding-for-wec26/"}], "calendar": [{"d": "12/10（三）", "m": "gl", "t": "《進擊的巨人 3》全球發售"}, {"d": "12/10–13", "m": "sg", "t": "PGL CS2 Major 淘汰賽，新加坡"}, {"d": "12/11（四）", "m": "gl", "t": "The Game Awards 2026，台北時間 08:30"}, {"d": "12/12–13", "m": "vn", "t": "VNGGames PlayLeague，胡志明市"}, {"d": "12/15–20", "m": "my", "t": "IESF WEC26，大馬國家隊出征印尼萬丹"}, {"d": "12/17–20", "m": "th", "t": "MLBB M8 世界賽，曼谷（獎金 100 萬美元）"}, {"d": "12/31（四）", "m": "vn", "t": "Bomber VNG 停服"}], "rank": {"from": "2026-01-01", "to": "2026-12-07", "src": "Sensor Tower", "n": 57, "list": [{"m": "cn", "r": 2, "rev": 8089472007}, {"m": "jp", "r": 3, "rev": 6269003877}, {"m": "kr", "r": 4, "rev": 3173544696}, {"m": "tw", "r": 7, "rev": 1571423283}, {"m": "hk", "r": 12, "rev": 513942294}, {"m": "th", "r": 15, "rev": 484794938}, {"m": "my", "r": 22, "rev": 296523439}, {"m": "sg", "r": 25, "rev": 238944910}, {"m": "vn", "r": 35, "rev": 147976603}]}}
+]}
+</script>
+
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const eds=D.editions.slice().sort((a,b)=>a.date<b.date?1:-1);
+const M=D.markets;
+const NAME=Object.fromEntries(M.map(m=>[m[0],m[1]]));NAME.gl='全球';
+const BOARD=['tw','hk','cn','kr','jp','vn','th','sg','my'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const star=(cx,cy,R,r,n=5,rot=-90)=>{let p=[];for(let k=0;k<n*2;k++){const a=(rot+k*180/n)*Math.PI/180,q=k%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return `<polygon points="${p.join(' ')}"/>`};
+const tri=(x,y,ang)=>`<g transform="translate(${x} ${y}) rotate(${ang})" fill="#111">${[-1.3,0,1.3].map(o=>`<rect x="-2.2" y="${o-.4}" width="4.4" height=".8"/>`).join('')}</g>`;
+const FL={
+ tw:`<rect width="30" height="20" fill="#fe0000"/><rect width="15" height="10" fill="#000095"/><g fill="#fff">${star(7.5,5,3.6,2.2,12)}</g><circle cx="7.5" cy="5" r="2" fill="#000095"/><circle cx="7.5" cy="5" r="1.7" fill="#fff"/>`,
+ hk:`<rect width="30" height="20" fill="#de2910"/><g fill="#fff">${[0,72,144,216,288].map(a=>`<ellipse cx="15" cy="6.7" rx="1.9" ry="3.3" transform="rotate(${a} 15 10)"/>`).join('')}</g><g fill="#de2910">${[0,72,144,216,288].map(a=>`<circle cx="15" cy="6" r=".45" transform="rotate(${a} 15 10)"/>`).join('')}</g>`,
+ cn:`<rect width="30" height="20" fill="#ee1c25"/><g fill="#ffde00">${star(5,5,3,1.15)}${star(10,2,1,.38,5,-60)}${star(12,4,1,.38,5,-75)}${star(12,7,1,.38,5,-100)}${star(10,9,1,.38,5,-120)}</g>`,
+ kr:`<rect width="30" height="20" fill="#fff"/><g transform="rotate(-33.7 15 10)"><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10 10a5 5 0 0 1 10 0z" fill="#cd2e3a"/><circle cx="12.5" cy="10" r="2.5" fill="#cd2e3a"/><circle cx="17.5" cy="10" r="2.5" fill="#0047a0"/></g>${tri(6.2,4.3,-33.7)}${tri(23.8,15.7,-33.7)}${tri(23.8,4.3,33.7)}${tri(6.2,15.7,33.7)}`,
+ jp:`<rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/>`,
+ vn:`<rect width="30" height="20" fill="#da251d"/><g fill="#ffff00">${star(15,10,6,2.4)}</g>`,
+ th:`<rect width="30" height="20" fill="#a51931"/><rect y="3.33" width="30" height="13.34" fill="#f4f5f8"/><rect y="6.67" width="30" height="6.66" fill="#2d2a4a"/>`,
+ sg:`<rect width="30" height="20" fill="#fff"/><rect width="30" height="10" fill="#ef3340"/><circle cx="6.4" cy="5" r="3.3" fill="#fff"/><circle cx="7.8" cy="5" r="3.3" fill="#ef3340"/><g fill="#fff">${[0,72,144,216,288].map(a=>{const t=(a-90)*Math.PI/180;return star(10.3+1.6*Math.cos(t),5+1.6*Math.sin(t),.55,.22)}).join('')}</g>`,
+ my:`${Array.from({length:14},(_,k)=>`<rect y="${(k*20/14).toFixed(2)}" width="30" height="${(20/14+.02).toFixed(2)}" fill="${k%2?'#fff':'#cc0001'}"/>`).join('')}<rect width="15" height="11.43" fill="#010066"/><circle cx="5.6" cy="5.7" r="3.7" fill="#fc0"/><circle cx="6.5" cy="5.7" r="3.1" fill="#010066"/><g fill="#fc0">${star(11,5.7,2.7,1.15,14)}</g>`,
+ gl:`<rect width="30" height="20" fill="#3d5a6c"/><g fill="none" stroke="#fff" stroke-width="1"><circle cx="15" cy="10" r="6.5"/><ellipse cx="15" cy="10" rx="2.8" ry="6.5"/><path d="M8.5 10h13M9.6 6.5h10.8M9.6 13.5h10.8"/></g>`
+};
+const flag=(k,w=30,h=20)=>FL[k]?`<svg class="flag" width="${w}" height="${h}" viewBox="0 0 30 20" aria-hidden="true">${FL[k]}</svg>`:'';
+const ymd=d=>d.split('-').map(Number);
+const days=(c,ed)=>{const r=/(\d{1,2})\/(\d{1,2})/.exec(c);if(!r)return null;const [y,m,dd]=ymd(ed);const cm=+r[1];const cy=cm<m-6?y+1:y;return Math.round((new Date(cy,cm-1,+r[2])-new Date(y,m-1,dd))/864e5)};
+const key=d=>'d'+d.replace(/-/g,'');
+const pick=document.getElementById('pick'),prev=document.getElementById('prev'),next=document.getElementById('next');
+pick.innerHTML=eds.map(e=>`<option value="${esc(e.date)}">${esc(e.date)}</option>`).join('');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el,to){if(reduce||!to){el.textContent=to;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+const story=s=>{const t=`<span class="tag">${esc(s.tag)}</span>${s.vng?'<span class="vng">VNG</span>':''}<h4><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></h4>`;const b=`${s.body?`<p>${esc(s.body)}</p>`:''}<div class="src">來源：<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)}・閱讀原文 ↗</a></div>`;return {t,b}};
+let i=0;
+function render(){
+  const e=eds[i];
+  pick.value=e.date;prev.disabled=i>=eds.length-1;next.disabled=i<=0;
+  document.getElementById('focus').textContent=e.focus||'';
+  document.getElementById('note').textContent=e.note||'';
+  const by=Object.fromEntries(M.map(m=>[m[0],e.items.filter(x=>x.m===m[0])]));
+  const rkEd=eds.slice(i).find(x=>x.rank)||eds.find(x=>x.rank);const R=rkEd&&rkEd.rank;
+  const md=t=>{const [,m,dd]=ymd(t);return `${m}/${dd}`};
+  document.getElementById('rkcap').innerHTML=R?`全球手遊營收排名<small>${esc(R.from.slice(0,4))}/${esc(md(R.from))}–${esc(md(R.to))}・${esc(R.src)}</small>`:'全球手遊營收排名';
+  const RL=R?R.list.slice().sort((a,b)=>a.r-b.r):[];
+  const one=RL.map(x=>`<a href="#m-${esc(x.m)}" title="${esc(NAME[x.m])} 全球第 ${x.r} 名（共 ${R.n} 個市場）">${flag(x.m,24,16)}<span>${esc(NAME[x.m])}</span><span class="no"><small>#</small>${x.r}</span><span class="v">${(x.rev/1e8).toFixed(1)} 億美元</span></a>`).join('');
+  document.getElementById('tape').innerHTML=one+one;
+  const firsts=M.map(m=>by[m[0]][0]).filter(Boolean);
+  const top=[...firsts.filter(s=>s.vng),...firsts.filter(s=>!s.vng)].slice(0,3);
+  document.getElementById('tops').innerHTML=top.map(s=>`<a href="#m-${esc(s.m)}"><span class="m">${flag(s.m,18,12)}${esc(NAME[s.m])}・${esc(s.tag)}</span><b>${esc(s.title)}</b></a>`).join('');
+  const live=M.filter(m=>by[m[0]].length).length,vng=e.items.filter(x=>x.vng).length;
+  document.getElementById('tally').innerHTML=`<div><b data-n="${e.items.length}">0</b><span>則新聞</span></div><div><b><i data-n="${live}" style="font-style:normal">0</i>/${M.length}</b><span>市場有消息</span></div><div><b data-n="${vng}">0</b><span>則 VNG 相關</span></div>`;
+  document.getElementById('board').innerHTML=BOARD.map((k,n)=>{const c=by[k].length;return `<a class="tile${c?'':' zero'}" style="animation-delay:${n*50}ms" href="#m-${k}">${flag(k,27,18)}<span class="nm">${esc(NAME[k])}</span><span class="n" data-n="${c}">0</span></a>`}).join('');
+  document.querySelectorAll('[data-n]').forEach(el=>countUp(el,+el.dataset.n));
+  document.getElementById('markets').innerHTML=M.map(([k,zh,en])=>{const it=by[k];let body;
+    if(!it.length)body='<p class="empty">本日無重大新聞。</p>';
+    else if(it.length>=3)body=`<div class="cols">${it.map(s=>{const x=story(s);return `<article class="story">${x.t}${x.b}</article>`}).join('')}</div>`;
+    else body=`<div class="rows">${it.map(s=>{const x=story(s);return `<article class="story"><div class="t">${x.t}</div><div>${x.b}</div></article>`}).join('')}</div>`;
+    return `<section class="mkt" id="m-${k}"><div class="mh">${flag(k,36,24)}<span class="lbl">${esc(zh)}</span><span class="en">${esc(en)}</span><span class="c">${it.length} 則</span></div>${body}</section>`}).join('');
+  const cal=(e.calendar||[]).map(c=>({...c,n:days(c.d,e.date)}));
+  document.getElementById('cal').innerHTML=cal.length?cal.map(c=>{const n=c.n;const lab=n==null?'':n<0?'進行中':n===0?'今天':n===1?'明天':`${n} 天後`;return `<tr class="${n!=null&&n<=3?'soon':''}"><td class="d">${esc(c.d)}</td><td class="m">${c.m?`<span class="chip">${flag(c.m,21,14)}${esc(NAME[c.m]||c.m)}</span>`:''}</td><td class="t">${esc(c.t)}</td><td class="cd">${lab}</td></tr>`}).join(''):'<tr><td>本期無行事曆項目</td></tr>';
+  document.getElementById('count').textContent=`共 ${eds.length} 期，最早 ${eds[eds.length-1].date}`;
+}
+function go(n,push){i=Math.max(0,Math.min(eds.length-1,n));render();if(push){const h=i===0?'':'#'+key(eds[i].date);if(location.hash!==h)history.replaceState(null,'',h||location.pathname+location.search)}}
+function fromHash(){const h=location.hash.slice(1);const n=eds.findIndex(e=>key(e.date)===h);if(n>=0)go(n,false);else if(!h.startsWith('m-')&&h!=='top')go(0,false)}
+prev.addEventListener('click',()=>go(i+1,true));
+next.addEventListener('click',()=>go(i-1,true));
+pick.addEventListener('change',()=>go(eds.findIndex(e=>e.date===pick.value),true));
+document.addEventListener('keydown',ev=>{if(ev.target.closest('select,input,textarea'))return;if(ev.key==='ArrowLeft')go(i+1,true);if(ev.key==='ArrowRight')go(i-1,true)});
+addEventListener('hashchange',fromHash);
+const mast=document.getElementById('mast'),spacer=document.getElementById('spacer'),totop=document.getElementById('totop');
+let full=0;
+const fit=()=>{if(!mast.classList.contains('on')){full=mast.offsetHeight;spacer.style.height=full+'px'}document.documentElement.style.scrollPaddingTop=(mast.classList.contains('on')?mast.offsetHeight:full)+12+'px'};
+const onScroll=()=>{const y=scrollY;const on=mast.classList.contains('on');if(!on&&y>full*0.6){mast.classList.add('on');totop.classList.add('on')}else if(on&&y<20){mast.classList.remove('on');totop.classList.remove('on')}};
+const rsz=new ResizeObserver(fit);rsz.observe(mast);
+addEventListener('scroll',onScroll,{passive:true});
+document.fonts&&document.fonts.ready.then(fit);
+fit();onScroll();
+totop.addEventListener('click',ev=>{ev.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+go(0,false);fromHash();
+}
+</script>
+</body>
+</html>
