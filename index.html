@@ -96,10 +96,6 @@ button,select{font:inherit;color:inherit}
 .side{padding-left:clamp(18px,2.6vw,32px)}
 .box{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 14px 14px;margin:4px}
 .box h3{margin:0 0 12px;font:900 16px/1.2 "Noto Serif TC",serif;text-align:center;border-bottom:3px double var(--ink);padding-bottom:8px}
-.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
-.tally div+div{border-left:1px solid var(--rule)}
-.tally b{display:block;font:900 24px/1.05 "Playfair Display",Georgia,serif}
-.tally span{font:11px "Noto Sans TC",sans-serif;color:var(--mute)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--paper);padding:10px 9px;text-decoration:none;animation:rise .5s ease-out both;transition:background .2s}
 .tile:hover{background:var(--soft)}
@@ -118,7 +114,7 @@ button,select{font:inherit;color:inherit}
     <div class="tops" id="tops"></div>
   </div>
   <aside class="side">
-    <div class="box"><h3>市場一覽</h3><div class="tally" id="tally"></div><nav class="board" id="board" aria-label="各市場新聞數"></nav></div>
+    <div class="box"><h3>市場一覽</h3><nav class="board" id="board" aria-label="各市場新聞數"></nav></div>
   </aside>
 </section>
 <div class="wrap"><hr class="dbl"></div>
@@ -238,8 +234,6 @@ function render(){
   const firsts=M.map(m=>by[m[0]][0]).filter(Boolean);
   const top=[...firsts.filter(s=>s.vng),...firsts.filter(s=>!s.vng)].slice(0,3);
   document.getElementById('tops').innerHTML=top.map(s=>`<a href="#m-${esc(s.m)}"><span class="m">${flag(s.m,18,12)}${esc(NAME[s.m])}・${esc(s.tag)}</span><b>${esc(s.title)}</b></a>`).join('');
-  const live=M.filter(m=>by[m[0]].length).length,vng=e.items.filter(x=>x.vng).length;
-  document.getElementById('tally').innerHTML=`<div><b data-n="${e.items.length}">0</b><span>則新聞</span></div><div><b><i data-n="${live}" style="font-style:normal">0</i>/${M.length}</b><span>市場有消息</span></div><div><b data-n="${vng}">0</b><span>則 VNG 相關</span></div>`;
   document.getElementById('board').innerHTML=BOARD.map((k,n)=>{const c=by[k].length;return `<a class="tile${c?'':' zero'}" style="animation-delay:${n*50}ms" href="#m-${k}"><span class="nm">${esc(NAME[k])}</span><span class="n" data-n="${c}">0</span></a>`}).join('');
   document.querySelectorAll('[data-n]').forEach(el=>countUp(el,+el.dataset.n));
   document.getElementById('markets').innerHTML=M.map(([k,zh,en])=>{const it=by[k];let body;
