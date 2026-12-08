@@ -19,7 +19,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:120px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "Noto Serif TC",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.75 "Noto Serif TC",Georgia,serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 a{color:inherit}
@@ -85,27 +85,27 @@ button,select{font:inherit;color:inherit}
 .front{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);padding-top:22px;padding-bottom:26px}
 .lead{padding-right:clamp(18px,2.6vw,32px);border-right:1px solid var(--ink);animation:rise .6s ease-out both}
 .kick{font:700 14px/1.4 "Noto Sans TC",sans-serif;color:var(--red)}
-.lead h2{font-weight:900;font-size:clamp(28px,3.3vw,42px);line-height:1.3;margin:6px 0 12px;text-wrap:balance}
-.deck{font-size:clamp(17px,1.6vw,19px);line-height:1.65;margin:0 0 16px;font-style:italic;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:14px}
+.lead h2{font-weight:900;font-size:clamp(21px,2.3vw,29px);line-height:1.35;margin:6px 0 12px;text-wrap:balance}
+.deck{font-size:14px;line-height:1.65;margin:0 0 16px;font-style:italic;color:var(--mute);border-bottom:1px solid var(--rule);padding-bottom:14px}
 .tops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .tops a{display:block;padding:2px 14px 4px 0;text-decoration:none}
 .tops a+a{padding-left:14px;border-left:1px solid var(--rule)}
-.tops .m{display:flex;align-items:center;gap:6px;font:700 13px/1.3 "Noto Sans TC",sans-serif;color:var(--mute)}
-.tops b{display:block;font-weight:700;font-size:17px;line-height:1.5;margin-top:6px}
+.tops .m{display:flex;align-items:center;gap:6px;font:700 12px/1.3 "Noto Sans TC",sans-serif;color:var(--mute)}
+.tops b{display:block;font-weight:700;font-size:14px;line-height:1.5;margin-top:6px}
 .tops a:hover b{color:var(--red);text-decoration:underline;text-underline-offset:4px}
 .side{padding-left:clamp(18px,2.6vw,32px)}
 .box{border:2px solid var(--ink);outline:1px solid var(--ink);outline-offset:3px;padding:12px 14px 14px;margin:4px}
-.box h3{margin:0 0 12px;font:900 19px/1.2 "Noto Serif TC",serif;text-align:center;border-bottom:3px double var(--ink);padding-bottom:8px}
+.box h3{margin:0 0 12px;font:900 16px/1.2 "Noto Serif TC",serif;text-align:center;border-bottom:3px double var(--ink);padding-bottom:8px}
 .tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:12px}
 .tally div+div{border-left:1px solid var(--rule)}
-.tally b{display:block;font:900 34px/1.05 "Playfair Display",Georgia,serif}
-.tally span{font:12px "Noto Sans TC",sans-serif;color:var(--mute)}
+.tally b{display:block;font:900 24px/1.05 "Playfair Display",Georgia,serif}
+.tally span{font:11px "Noto Sans TC",sans-serif;color:var(--mute)}
 .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
 .tile{display:flex;flex-direction:column;align-items:flex-start;gap:3px;background:var(--paper);padding:10px 9px;text-decoration:none;animation:rise .5s ease-out both;transition:background .2s}
 .tile:hover{background:var(--soft)}
 .tile:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
-.tile .nm{font:700 14px/1.2 "Noto Sans TC",sans-serif}
-.tile .n{font:900 30px/1 "Playfair Display",Georgia,serif;color:var(--red)}
+.tile .nm{font:700 12px/1.2 "Noto Sans TC",sans-serif}
+.tile .n{font:900 20px/1 "Playfair Display",Georgia,serif;color:var(--red)}
 .tile.zero .n{color:var(--mute)}
 @media(max-width:860px){.front{grid-template-columns:minmax(0,1fr)}.lead{padding-right:0;border-right:0;padding-bottom:22px}.side{padding-left:0}}
 @media(max-width:600px){.tops{grid-template-columns:minmax(0,1fr)}.tops a{padding:10px 0}.tops a+a{padding-left:0;border-left:0;border-top:1px solid var(--rule)}}
@@ -127,26 +127,29 @@ button,select{font:inherit;color:inherit}
 .markets{padding-top:4px;padding-bottom:16px}
 .mkt{padding:22px 0 18px;border-bottom:1px solid var(--ink)}
 .mh{display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:14px}
-.mh .lbl{background:var(--ink);color:var(--paper);font-weight:900;font-size:clamp(19px,2.2vw,23px);line-height:1;padding:7px 12px 8px}
-.mh .en{font:italic 500 17px "Playfair Display",Georgia,serif;color:var(--mute)}
-.mh .c{margin-left:auto;font:13px "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
-.tag{font:700 13px/1.4 "Noto Sans TC",sans-serif;color:var(--red)}
+.mh .lbl{background:var(--ink);color:var(--paper);font-weight:900;font-size:16px;line-height:1;padding:6px 10px 7px}
+.mh .en{font:italic 500 13px "Playfair Display",Georgia,serif;color:var(--mute)}
+.mh .c{margin-left:auto;font:12px "Noto Sans TC",sans-serif;color:var(--mute);white-space:nowrap}
+.tag{font:700 12px/1.4 "Noto Sans TC",sans-serif;color:var(--red)}
 .vng{display:inline-block;font:700 11px/1 "Noto Sans TC",sans-serif;color:var(--paper);background:var(--red);padding:4px 6px;margin-left:6px;vertical-align:1px}
-.story h4{margin:4px 0 8px;font-weight:900;font-size:20px;line-height:1.45;text-wrap:pretty}
+.story h4{margin:3px 0 5px;font-weight:900;font-size:15px;line-height:1.45;text-wrap:pretty}
 .story h4 a{text-decoration:none;background:linear-gradient(var(--red),var(--red)) 0 100%/0 1px no-repeat;transition:background-size .3s}
 .story h4 a:hover{color:var(--red);background-size:100% 1px}
 .story p{margin:0 0 8px;text-align:justify}
-.src{font:13px "Noto Sans TC",sans-serif;color:var(--mute)}
+.src{font:11px/1.5 "Noto Sans TC",sans-serif;color:var(--mute)}
 .src a{text-underline-offset:3px}
 .src a:hover{color:var(--red)}
+.ph{margin:0 0 10px;position:relative}
+.ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--soft);filter:saturate(.92) contrast(1.02);border:1px solid var(--rule)}
+.ph figcaption{font:11px/1.4 "Noto Sans TC",sans-serif;color:var(--mute);margin-top:4px}
+.rows .ph{max-width:320px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .cols .story{padding:0 18px 6px;border-left:1px solid var(--rule)}
 .cols .story:first-child{padding-left:0;border-left:0}
-.cols .story:first-child p::first-letter{float:left;font:900 2.9em/.95 "Noto Serif TC",serif;margin:4px 8px 0 0;color:var(--red)}
 .rows .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 28px;padding:4px 0 12px}
 .rows .story+.story{border-top:1px solid var(--rule);padding-top:14px}
 .rows .story .t{padding-right:28px;border-right:1px solid var(--rule)}
-.rows .story h4{font-size:22px}
+.rows .story h4{font-size:16px}
 .rows .story p{max-width:44em}
 .empty{margin:0;color:var(--mute);font-style:italic}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .story:nth-child(3){padding-left:0;border-left:0;grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px;margin-top:8px}.rows .story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
@@ -157,19 +160,19 @@ button,select{font:inherit;color:inherit}
 <style>
 .cal{padding-top:8px;padding-bottom:30px}
 .cal .box{margin:4px}
-.cal h3 small{display:block;font:500 12px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:4px}
-.cal table{width:100%;border-collapse:collapse;font-size:15px}
-.cal th{font:700 12px "Noto Sans TC",sans-serif;color:var(--mute);text-align:left;padding:4px 8px 6px;border-bottom:1px solid var(--ink)}
-.cal td{padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+.cal h3 small{display:block;font:500 11px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:4px}
+.cal table{width:100%;border-collapse:collapse;font-size:13px}
+.cal th{font:700 11px "Noto Sans TC",sans-serif;color:var(--mute);text-align:left;padding:4px 8px 6px;border-bottom:1px solid var(--ink)}
+.cal td{padding:8px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
 .cal tr:last-child td{border-bottom:0}
-.cal td.d{font:700 16px "Playfair Display","Noto Serif TC",serif;white-space:nowrap;width:8.5em}
+.cal td.d{font:700 14px "Playfair Display","Noto Serif TC",serif;white-space:nowrap;width:8.5em}
 .cal td.m{white-space:nowrap;width:8em}
-.cal td.cd{white-space:nowrap;width:6.5em;text-align:right;font:700 14px "Noto Sans TC",sans-serif;color:var(--mute)}
+.cal td.cd{white-space:nowrap;width:6.5em;text-align:right;font:700 12px "Noto Sans TC",sans-serif;color:var(--mute)}
 .cal th.cd{text-align:right}
-.chip{display:inline-flex;align-items:center;gap:6px;font:700 13px "Noto Sans TC",sans-serif}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 12px "Noto Sans TC",sans-serif}
 .cal tr.soon td.cd{color:var(--red)}
 footer{border-top:3px double var(--ink)}
-footer .wrap{padding-top:14px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:13px "Noto Sans TC",sans-serif;color:var(--mute)}
+footer .wrap{padding-top:14px;padding-bottom:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font:12px "Noto Sans TC",sans-serif;color:var(--mute)}
 .totop{position:fixed;right:max(16px,2vw);bottom:24px;z-index:40;width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--paper);display:grid;place-items:center;text-decoration:none;font:700 11px/1 "Noto Sans TC",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,color .2s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{background:var(--ink);color:var(--paper)}
@@ -183,7 +186,7 @@ footer .wrap{padding-top:14px;padding-bottom:28px;display:flex;flex-wrap:wrap;ju
 <script type="application/json" id="data">
 {"markets":[["tw", "台灣", "Taiwan"], ["hk", "香港", "Hong Kong"], ["cn", "中國", "China"], ["kr", "韓國", "Korea"], ["jp", "日本", "Japan"], ["vn", "越南", "Vietnam"], ["th", "泰國", "Thailand"], ["sg", "新加坡", "Singapore"], ["my", "馬來西亞", "Malaysia"]],
 "editions":[
-{"date": "2026-12-08", "focus": "VNGGames 週末辦 PlayLeague、年底關閉 Bomber VNG；新加坡 CS2 Major 八強出爐", "note": "The Game Awards 2026 於台北時間 12/11（四）08:30 揭曉，本週各區新作與電競消息集中。", "items": [{"m": "tw", "tag": "市場", "title": "Google Play 台灣 2026 年度最佳遊戲：《明日方舟：終末地》奪冠", "body": "台灣團隊元位果凍的《幻牌交鋒》拿下年度最佳台灣製作遊戲；《RO 仙境傳說：世界之旅》獲最佳多人對戰。", "src": "4Gamers", "url": "https://www.4gamers.com.tw/news/detail/83378/taiwan-google-play-best-games-2026-winners"}, {"m": "tw", "tag": "展會", "title": "第五屆 G-EIGHT 獨立遊戲展規模創新高", "body": "12/4–12/6 於台北花博，9 國 172 組參展、逾 260 款作品；預售票年增 30%，首度設 B2B 商務媒合區。", "src": "T 客邦", "url": "https://www.techbang.com/posts/135402-2026-g-eight-indie-game-show-devolver-komodo"}, {"m": "tw", "tag": "新作", "title": "《進擊的巨人 3》12/10 發售，KOEI TECMO 已辦完成發表會", "body": "登陸 PC、Switch 2、PS5、Xbox Series X|S。", "src": "巴哈姆特 GNN", "url": "https://gnn.gamer.com.tw/"}, {"m": "cn", "tag": "政策", "title": "11 月版號 205 款國產過審，進口再添 7 款", "body": "網易《霧海之下》、B 站《三國：火鳳燎原》在列，進口含《紀念碑谷 3》；2026 年累計已達 1,978 個，全年可望破 2,000。", "src": "17173", "url": "https://news.17173.com/content/12072026/110156129.shtml"}, {"m": "cn", "tag": "新作", "title": "米哈游生活模擬新作《星布谷地》12/4 公測", "body": "米哈游首款類動森種田養成遊戲；12 月中國預計有 27 款新遊上線，含樂元素《白銀之城》、騰訊《異人之下》。", "src": "GameLook", "url": "http://www.gamelook.com.cn/2026/12/607724/"}, {"m": "kr", "tag": "展會", "title": "次文化盛會 AGF 2026 於 KINTEX 舉行，首度推出官方周邊", "body": "AGF 2025 觀眾首度突破 10 萬人；今年官方周邊在限量交易平台 KREAM 獨家販售。", "src": "KOCCA", "url": "https://kocca.kr/global/2026_9+10/sub02_02.html"}, {"m": "jp", "tag": "產業", "title": "Makuake 與台灣群眾募資平台 ZECZEC 結盟", "body": "協助日本企業進入台灣市場，雙方互相導流。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "產業", "title": "GREE HD 更換企業識別，新理念「作り続ける。」", "body": "把「持續創作」的創業原點明文化。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "活動", "title": "「大カプコン展」滋賀巡迴展 12/8 開幕", "body": "佐川美術館展至 2027/2/28。", "src": "gamebiz", "url": "https://gamebiz.jp/"}, {"m": "vn", "tag": "活動", "vng": true, "title": "VNGGames 12/12–13 於胡志明市辦 PlayLeague", "body": "集合英雄聯盟、激鬥峽谷、聯盟戰棋三款玩家，官方稱為今年最大的線下活動，13 日晚間有演唱會。", "src": "Kenh14", "url": "https://kenh14.vn/vnggames-dua-vu-tru-lien-minh-ha-canh-tphcm-dai-nhac-hoi-playleague-bung-no-cuoi-nam-2026-215261207171752816.chn"}, {"m": "vn", "tag": "營運", "vng": true, "title": "Bomber VNG 將於 12/31 停服", "body": "上線約 2 年；遊戲內活動已於 11/30 停止。", "src": "GameK", "url": "https://gamek.vn/thang-12-nay-mot-tua-game-cua-vng-chinh-thuc-dong-cua-178261208130034788.chn"}, {"m": "vn", "tag": "營運", "vng": true, "title": "VNGGames 澄清 Crossfire: Legends 越南版與東南亞版各自獨立", "body": "兩版本由不同發行商營運，越南版持續由 VNGGames 經營，東南亞版公告與越南版無關。", "src": "CafeF", "url": "https://cafef.vn/vnggames-len-tam-thu-tran-an-game-thu-viet-nam-nhung-doc-xong-anh-em-lai-ban-khoan-188261206222138568.chn"}, {"m": "sg", "tag": "電競", "title": "PGL CS2 Major Singapore 八強底定", "body": "總獎金 125 萬美元；FUT、FURIA、G2、Vitality、The One、NiP、NAVI、Spirit 晉級本週單淘汰賽。", "src": "GosuGamers", "url": "https://gosugamers.net/counterstrike/news/79569-team-vitality-the-one-and-g2-esports-qualify-for-the-cs2-singapore-major-playoffs"}, {"m": "my", "tag": "電競", "title": "大馬政府全額資助國家隊出征 IESF WEC26", "body": "12/15–20 於印尼萬丹舉行，項目為 PUBG Mobile、MLBB（衛冕）、eFootball。", "src": "The Esports Radar", "url": "https://esportsradar.gg/malaysias-esports-team-gets-full-government-funding-for-wec26/"}], "calendar": [{"d": "12/10（三）", "m": "gl", "t": "《進擊的巨人 3》全球發售"}, {"d": "12/10–13", "m": "sg", "t": "PGL CS2 Major 淘汰賽，新加坡"}, {"d": "12/11（四）", "m": "gl", "t": "The Game Awards 2026，台北時間 08:30"}, {"d": "12/12–13", "m": "vn", "t": "VNGGames PlayLeague，胡志明市"}, {"d": "12/15–20", "m": "my", "t": "IESF WEC26，大馬國家隊出征印尼萬丹"}, {"d": "12/17–20", "m": "th", "t": "MLBB M8 世界賽，曼谷（獎金 100 萬美元）"}, {"d": "12/31（四）", "m": "vn", "t": "Bomber VNG 停服"}], "rank": {"from": "2026-01-01", "to": "2026-12-07", "src": "Sensor Tower", "n": 57, "list": [{"m": "cn", "r": 2, "rev": 8089472007}, {"m": "jp", "r": 3, "rev": 6269003877}, {"m": "kr", "r": 4, "rev": 3173544696}, {"m": "tw", "r": 7, "rev": 1571423283}, {"m": "hk", "r": 12, "rev": 513942294}, {"m": "th", "r": 15, "rev": 484794938}, {"m": "my", "r": 22, "rev": 296523439}, {"m": "sg", "r": 25, "rev": 238944910}, {"m": "vn", "r": 35, "rev": 147976603}]}}
+{"date": "2026-12-08", "focus": "VNGGames 週末辦 PlayLeague、年底關閉 Bomber VNG；新加坡 CS2 Major 八強出爐", "note": "The Game Awards 2026 於台北時間 12/11（四）08:30 揭曉，本週各區新作與電競消息集中。", "items": [{"m": "tw", "tag": "市場", "title": "Google Play 台灣 2026 年度最佳遊戲：《明日方舟：終末地》奪冠", "body": "台灣團隊元位果凍的《幻牌交鋒》拿下年度最佳台灣製作遊戲；《RO 仙境傳說：世界之旅》獲最佳多人對戰。", "src": "4Gamers", "url": "https://www.4gamers.com.tw/news/detail/83378/taiwan-google-play-best-games-2026-winners", "img": "https://img.4gamers.com.tw/news-image/99293590-bb3e-4802-9f8e-f6fbd37e82c0.jpg"}, {"m": "tw", "tag": "展會", "title": "第五屆 G-EIGHT 獨立遊戲展規模創新高", "body": "12/4–12/6 於台北花博，9 國 172 組參展、逾 260 款作品；預售票年增 30%，首度設 B2B 商務媒合區。", "src": "T 客邦", "url": "https://www.techbang.com/posts/135402-2026-g-eight-indie-game-show-devolver-komodo"}, {"m": "tw", "tag": "新作", "title": "《進擊的巨人 3》12/10 發售，KOEI TECMO 已辦完成發表會", "body": "登陸 PC、Switch 2、PS5、Xbox Series X|S。", "src": "巴哈姆特 GNN", "url": "https://gnn.gamer.com.tw/"}, {"m": "cn", "tag": "政策", "title": "11 月版號 205 款國產過審，進口再添 7 款", "body": "網易《霧海之下》、B 站《三國：火鳳燎原》在列，進口含《紀念碑谷 3》；2026 年累計已達 1,978 個，全年可望破 2,000。", "src": "17173", "url": "https://news.17173.com/content/12072026/110156129.shtml"}, {"m": "cn", "tag": "新作", "title": "米哈游生活模擬新作《星布谷地》12/4 公測", "body": "米哈游首款類動森種田養成遊戲；12 月中國預計有 27 款新遊上線，含樂元素《白銀之城》、騰訊《異人之下》。", "src": "GameLook", "url": "http://www.gamelook.com.cn/2026/12/607724/"}, {"m": "kr", "tag": "展會", "title": "次文化盛會 AGF 2026 於 KINTEX 舉行，首度推出官方周邊", "body": "AGF 2025 觀眾首度突破 10 萬人；今年官方周邊在限量交易平台 KREAM 獨家販售。", "src": "KOCCA", "url": "https://kocca.kr/global/2026_9+10/sub02_02.html"}, {"m": "jp", "tag": "產業", "title": "Makuake 與台灣群眾募資平台 ZECZEC 結盟", "body": "協助日本企業進入台灣市場，雙方互相導流。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "產業", "title": "GREE HD 更換企業識別，新理念「作り続ける。」", "body": "把「持續創作」的創業原點明文化。", "src": "GameBusiness.jp", "url": "https://www.gamebusiness.jp/"}, {"m": "jp", "tag": "活動", "title": "「大カプコン展」滋賀巡迴展 12/8 開幕", "body": "佐川美術館展至 2027/2/28。", "src": "gamebiz", "url": "https://gamebiz.jp/"}, {"m": "vn", "tag": "活動", "vng": true, "title": "VNGGames 12/12–13 於胡志明市辦 PlayLeague", "body": "集合英雄聯盟、激鬥峽谷、聯盟戰棋三款玩家，官方稱為今年最大的線下活動，13 日晚間有演唱會。", "src": "Kenh14", "url": "https://kenh14.vn/vnggames-dua-vu-tru-lien-minh-ha-canh-tphcm-dai-nhac-hoi-playleague-bung-no-cuoi-nam-2026-215261207171752816.chn"}, {"m": "vn", "tag": "營運", "vng": true, "title": "Bomber VNG 將於 12/31 停服", "body": "上線約 2 年；遊戲內活動已於 11/30 停止。", "src": "GameK", "url": "https://gamek.vn/thang-12-nay-mot-tua-game-cua-vng-chinh-thuc-dong-cua-178261208130034788.chn", "img": "https://gamek.mediacdn.vn/133514250583805952/2026/12/8/avatar1796709524426-17967095246761805131081.jpg"}, {"m": "vn", "tag": "營運", "vng": true, "title": "VNGGames 澄清 Crossfire: Legends 越南版與東南亞版各自獨立", "body": "兩版本由不同發行商營運，越南版持續由 VNGGames 經營，東南亞版公告與越南版無關。", "src": "CafeF", "url": "https://cafef.vn/vnggames-len-tam-thu-tran-an-game-thu-viet-nam-nhung-doc-xong-anh-em-lai-ban-khoan-188261206222138568.chn"}, {"m": "sg", "tag": "電競", "title": "PGL CS2 Major Singapore 八強底定", "body": "總獎金 125 萬美元；FUT、FURIA、G2、Vitality、The One、NiP、NAVI、Spirit 晉級本週單淘汰賽。", "src": "GosuGamers", "url": "https://gosugamers.net/counterstrike/news/79569-team-vitality-the-one-and-g2-esports-qualify-for-the-cs2-singapore-major-playoffs"}, {"m": "my", "tag": "電競", "title": "大馬政府全額資助國家隊出征 IESF WEC26", "body": "12/15–20 於印尼萬丹舉行，項目為 PUBG Mobile、MLBB（衛冕）、eFootball。", "src": "The Esports Radar", "url": "https://esportsradar.gg/malaysias-esports-team-gets-full-government-funding-for-wec26/"}], "calendar": [{"d": "12/10（三）", "m": "gl", "t": "《進擊的巨人 3》全球發售"}, {"d": "12/10–13", "m": "sg", "t": "PGL CS2 Major 淘汰賽，新加坡"}, {"d": "12/11（四）", "m": "gl", "t": "The Game Awards 2026，台北時間 08:30"}, {"d": "12/12–13", "m": "vn", "t": "VNGGames PlayLeague，胡志明市"}, {"d": "12/15–20", "m": "my", "t": "IESF WEC26，大馬國家隊出征印尼萬丹"}, {"d": "12/17–20", "m": "th", "t": "MLBB M8 世界賽，曼谷（獎金 100 萬美元）"}, {"d": "12/19（六）", "m": "tw", "t": "《彈彈堂Origin》雙彈歲末盃線上總決賽"}, {"d": "12/31（四）", "m": "vn", "t": "Bomber VNG 停服"}], "rank": {"from": "2026-01-01", "to": "2026-12-07", "src": "Sensor Tower", "n": 57, "list": [{"m": "cn", "r": 2, "rev": 8089472007}, {"m": "jp", "r": 3, "rev": 6269003877}, {"m": "kr", "r": 4, "rev": 3173544696}, {"m": "tw", "r": 7, "rev": 1571423283}, {"m": "hk", "r": 12, "rev": 513942294}, {"m": "th", "r": 15, "rev": 484794938}, {"m": "my", "r": 22, "rev": 296523439}, {"m": "sg", "r": 25, "rev": 238944910}, {"m": "vn", "r": 35, "rev": 147976603}]}}
 ]}
 </script>
 
@@ -217,7 +220,8 @@ const pick=document.getElementById('pick'),prev=document.getElementById('prev'),
 pick.innerHTML=eds.map(e=>`<option value="${esc(e.date)}">${esc(e.date)}</option>`).join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(el,to){if(reduce||!to){el.textContent=to;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-const story=s=>{const t=`<span class="tag">${esc(s.tag)}</span>${s.vng?'<span class="vng">VNG</span>':''}<h4><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></h4>`;const b=`${s.body?`<p>${esc(s.body)}</p>`:''}<div class="src">來源：<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)}・閱讀原文 ↗</a></div>`;return {t,b}};
+const pic=s=>s.img?`<figure class="ph"><img src="${esc(s.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"><figcaption>圖：${esc(s.src)}</figcaption></figure>`:'';
+const story=s=>{const t=`${pic(s)}<span class="tag">${esc(s.tag)}</span>${s.vng?'<span class="vng">VNG</span>':''}<h4><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></h4>`;const b=`${s.body?`<p>${esc(s.body)}</p>`:''}<div class="src">來源：<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.src)}・閱讀原文 ↗</a></div>`;return {t,b}};
 let i=0;
 function render(){
   const e=eds[i];
@@ -236,13 +240,13 @@ function render(){
   document.getElementById('tops').innerHTML=top.map(s=>`<a href="#m-${esc(s.m)}"><span class="m">${flag(s.m,18,12)}${esc(NAME[s.m])}・${esc(s.tag)}</span><b>${esc(s.title)}</b></a>`).join('');
   const live=M.filter(m=>by[m[0]].length).length,vng=e.items.filter(x=>x.vng).length;
   document.getElementById('tally').innerHTML=`<div><b data-n="${e.items.length}">0</b><span>則新聞</span></div><div><b><i data-n="${live}" style="font-style:normal">0</i>/${M.length}</b><span>市場有消息</span></div><div><b data-n="${vng}">0</b><span>則 VNG 相關</span></div>`;
-  document.getElementById('board').innerHTML=BOARD.map((k,n)=>{const c=by[k].length;return `<a class="tile${c?'':' zero'}" style="animation-delay:${n*50}ms" href="#m-${k}">${flag(k,27,18)}<span class="nm">${esc(NAME[k])}</span><span class="n" data-n="${c}">0</span></a>`}).join('');
+  document.getElementById('board').innerHTML=BOARD.map((k,n)=>{const c=by[k].length;return `<a class="tile${c?'':' zero'}" style="animation-delay:${n*50}ms" href="#m-${k}"><span class="nm">${esc(NAME[k])}</span><span class="n" data-n="${c}">0</span></a>`}).join('');
   document.querySelectorAll('[data-n]').forEach(el=>countUp(el,+el.dataset.n));
   document.getElementById('markets').innerHTML=M.map(([k,zh,en])=>{const it=by[k];let body;
     if(!it.length)body='<p class="empty">本日無重大新聞。</p>';
     else if(it.length>=3)body=`<div class="cols">${it.map(s=>{const x=story(s);return `<article class="story">${x.t}${x.b}</article>`}).join('')}</div>`;
     else body=`<div class="rows">${it.map(s=>{const x=story(s);return `<article class="story"><div class="t">${x.t}</div><div>${x.b}</div></article>`}).join('')}</div>`;
-    return `<section class="mkt" id="m-${k}"><div class="mh">${flag(k,36,24)}<span class="lbl">${esc(zh)}</span><span class="en">${esc(en)}</span><span class="c">${it.length} 則</span></div>${body}</section>`}).join('');
+    return `<section class="mkt" id="m-${k}"><div class="mh">${flag(k,27,18)}<span class="lbl">${esc(zh)}</span><span class="en">${esc(en)}</span><span class="c">${it.length} 則</span></div>${body}</section>`}).join('');
   const cal=(e.calendar||[]).map(c=>({...c,n:days(c.d,e.date)}));
   document.getElementById('cal').innerHTML=cal.length?cal.map(c=>{const n=c.n;const lab=n==null?'':n<0?'進行中':n===0?'今天':n===1?'明天':`${n} 天後`;return `<tr class="${n!=null&&n<=3?'soon':''}"><td class="d">${esc(c.d)}</td><td class="m">${c.m?`<span class="chip">${flag(c.m,21,14)}${esc(NAME[c.m]||c.m)}</span>`:''}</td><td class="t">${esc(c.t)}</td><td class="cd">${lab}</td></tr>`}).join(''):'<tr><td>本期無行事曆項目</td></tr>';
   document.getElementById('count').textContent=`共 ${eds.length} 期，最早 ${eds[eds.length-1].date}`;
