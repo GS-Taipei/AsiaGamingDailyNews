@@ -111,7 +111,6 @@ button,select{font:inherit;color:inherit}
     <div class="kick">今日焦點</div>
     <h2 id="focus"></h2>
     <p class="deck" id="note"></p>
-    <div class="tops" id="tops"></div>
   </div>
   <aside class="side">
     <div class="box"><h3>市場一覽</h3><nav class="board" id="board" aria-label="各市場新聞數"></nav></div>
@@ -232,9 +231,6 @@ function render(){
   const RL=R?R.list.slice().sort((a,b)=>a.r-b.r):[];
   const one=RL.map(x=>`<a href="#m-${esc(x.m)}" title="${esc(NAME[x.m])} 全球第 ${x.r} 名（共 ${R.n} 個市場）">${flag(x.m,24,16)}<span>${esc(NAME[x.m])}</span><span class="no"><small>#</small>${x.r}</span><span class="v">${(x.rev/1e8).toFixed(1)} 億美元</span></a>`).join('');
   document.getElementById('tape').innerHTML=one+one;
-  const firsts=M.map(m=>by[m[0]][0]).filter(Boolean);
-  const top=[...firsts.filter(s=>s.vng),...firsts.filter(s=>!s.vng)].slice(0,3);
-  document.getElementById('tops').innerHTML=top.map(s=>`<a href="#m-${esc(s.m)}"><span class="m">${flag(s.m,18,12)}${esc(NAME[s.m])}・${esc(s.tag)}</span><b>${esc(s.title)}</b></a>`).join('');
   document.getElementById('board').innerHTML=BOARD.map((k,n)=>{const c=by[k].length;return `<a class="tile${c?'':' zero'}" style="animation-delay:${n*50}ms" href="#m-${k}"><span class="nm">${esc(NAME[k])}</span><span class="n" data-n="${c}">0</span></a>`}).join('');
   document.querySelectorAll('[data-n]').forEach(el=>countUp(el,+el.dataset.n));
   document.getElementById('markets').innerHTML=M.map(([k,zh,en])=>{const it=by[k];let body;
